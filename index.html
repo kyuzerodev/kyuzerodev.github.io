@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Search Console 인증 태그를 이 줄 아래에 붙여 넣으세요 -->
+<title>KyuzeroDev</title>
+<meta name="description" content="KyuzeroDev는 음악을 원래 소리 그대로 듣고 싶은 사람들을 위한 Android 앱을 만드는 1인 개발사입니다.">
+<link rel="icon" href="purefi/icon.png">
+<style>
+:root{--navy:#0b2540;--navy2:#0e3a5c;--sky:#7cc4f2;--ink:#0f172a;--muted:#5b6b7f;--bg:#f6f8fb;--card:#fff;--line:#e3e8ef;--accent:#2f7fc0}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#9fb0c3;--bg:#0a1626;--card:#0f2136;--line:#1d3350;--accent:#7cc4f2}}
+*{box-sizing:border-box}
+html[lang=ko] .en,html[lang=en] .ko{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+header{position:absolute;inset:0 0 auto;z-index:2}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none;font-size:17px}
+.nav{display:flex;align-items:center;gap:22px;font-size:14.5px}
+.nav a{color:#cfe3f5;text-decoration:none}.nav a:hover{color:#fff}
+.lang{border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 520px at 80% 120%,#1f5f8f55,transparent 60%),linear-gradient(160deg,var(--navy2),var(--navy) 60%,#071a2e)}
+.hero::after{content:"";position:absolute;right:-200px;bottom:-300px;width:760px;height:520px;border-radius:50%;border:1.5px solid #7cc4f230;box-shadow:0 0 0 60px #7cc4f20d,0 0 0 120px #7cc4f20a,0 0 0 180px #7cc4f207}
+.hero .wrap{position:relative;z-index:1;padding-top:150px;padding-bottom:110px}
+.kicker{color:#7cc4f2;font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em;max-width:760px}
+.sub{font-size:18px;color:#c4dbef;margin:0;max-width:600px}
+
+section{padding:80px 0}
+.sec-kicker{color:var(--accent);font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.3;margin:0 0 28px;letter-spacing:-.01em}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.app{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.app:hover{transform:translateY(-2px);box-shadow:0 14px 34px #0b254018}
+.app-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.app-head img{width:60px;height:60px;border-radius:15px;box-shadow:0 6px 16px #0b254030}
+.app-head b{font-size:21px;display:block;line-height:1.3}
+.app-head span{font-size:14px;color:var(--muted)}
+.app p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.status i{width:7px;height:7px;border-radius:50%;background:#2fb67c;box-shadow:0 0 0 3px #2fb67c33}
+.app.next{border-style:dashed;background:transparent;justify-content:center;align-items:center;text-align:center;min-height:220px}
+.app.next b{font-size:17px;color:var(--muted)}.app.next p{flex:0;margin:6px 0 0;font-size:14px}
+.links{display:flex;gap:16px;font-size:14px;margin-top:4px}
+.links span{color:var(--accent);font-weight:600}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.contact p{color:var(--muted);font-size:16.5px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card a{color:var(--accent);font-weight:600;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
+
+@media(max-width:760px){.apps,.contact{grid-template-columns:1fr}.hero .wrap{padding-top:120px;padding-bottom:80px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./">KyuzeroDev</a>
+    <nav class="nav">
+      <a href="#apps"><span class="ko">앱</span><span class="en">Apps</span></a>
+      <a href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">KyuzeroDev</p>
+    <h1><span class="ko">소리를 있는 그대로<br>전하는 앱을 만듭니다</span><span class="en">Apps that deliver sound<br>exactly as it is</span></h1>
+    <p class="sub"><span class="ko">KyuzeroDev는 음악을 원래 소리 그대로 듣고 싶은 사람들을 위한 Android 앱을 만드는 1인 개발사입니다. 광고와 정보 수집 없이, 꼭 필요한 기능만 담습니다.</span><span class="en">KyuzeroDev is an independent developer making Android apps for people who want to hear music as it was meant to sound. No ads, no tracking, only what you need.</span></p>
+  </div>
+</div>
+
+<section id="apps">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="ko">앱</span><span class="en">Apps</span></p>
+    <h2><span class="ko">KyuzeroDev의 앱</span><span class="en">Our apps</span></h2>
+    <div class="apps">
+      <a class="app" href="purefi/">
+        <div class="app-head">
+          <img src="purefi/icon.png" alt="">
+          <div><b>PureFi</b><span class="ko">고음질 로컬 음악 플레이어</span><span class="en">High-resolution local music player</span></div>
+        </div>
+        <p><span class="ko">기기에 저장한 음악을 리샘플링이나 음향 효과 없이 원음 그대로 재생합니다. USB DAC로 비트퍼펙트 출력을 지원합니다.</span><span class="en">Plays the music on your device without resampling or sound effects, with bit-perfect output to USB DACs.</span></p>
+        <div class="tags"><span class="tag">Android 13+</span><span class="tag">USB DAC</span><span class="tag">FLAC · ALAC · WAV</span></div>
+        <span class="status"><i></i><span class="ko">Google Play 출시 예정 · 자세히 보기 →</span><span class="en">Coming soon to Google Play · Learn more →</span></span>
+      </a>
+      <div class="app next">
+        <b><span class="ko">다음 앱을 준비하고 있습니다</span><span class="en">More apps on the way</span></b>
+        <p><span class="ko">새 앱이 나오면 이곳에 소개합니다.</span><span class="en">New apps will be introduced here.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <div>
+      <p class="sec-kicker"><span class="ko">문의</span><span class="en">Contact</span></p>
+      <h2 style="margin-bottom:12px"><span class="ko">궁금한 점이 있으신가요?</span><span class="en">Have a question?</span></h2>
+      <p><span class="ko">앱 사용, 오류 신고, 개인정보 관련 문의는 이메일로 보내 주세요.</span><span class="en">For questions, bug reports, or privacy inquiries, please email us.</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="ko">이메일</span><span class="en">Email</span></h3>
+      <a href="mailto:kyuzerodev@gmail.com">kyuzerodev@gmail.com</a>
+      <div class="links" style="margin-top:14px">
+        <a href="purefi/privacy.html" style="color:var(--muted);font-weight:400;text-decoration:underline"><span class="ko">PureFi 개인정보처리방침</span><span class="en">PureFi Privacy Policy</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 KyuzeroDev</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('lang');
+  function set(l){root.lang=l;btn.textContent=l==='ko'?'EN':'한국어';try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'));
+  btn.addEventListener('click',function(){set(root.lang==='ko'?'en':'ko')});
+})();
+</script>
+</body>
+</html>

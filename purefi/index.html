@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PureFi · KyuzeroDev</title>
+<meta name="description" content="PureFi는 원음 그대로 듣는 고음질 로컬 음악 플레이어입니다. USB DAC 비트퍼펙트 출력, 고해상도 음원 지원, 광고·수집 없음.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--navy:#0b2540;--navy2:#0e3a5c;--sky:#7cc4f2;--ink:#0f172a;--muted:#5b6b7f;--bg:#f6f8fb;--card:#fff;--line:#e3e8ef}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#9fb0c3;--bg:#0a1626;--card:#0f2136;--line:#1d3350}}
+*{box-sizing:border-box}
+html[lang=ko] .en,html[lang=en] .ko{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* 상단 */
+header{position:absolute;inset:0 0 auto;z-index:2}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none;font-size:17px}
+.nav{display:flex;align-items:center;gap:22px;font-size:14.5px}
+.nav a{color:#cfe3f5;text-decoration:none}.nav a:hover{color:#fff}
+.lang{border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 15% 110%,#1f5f8f55,transparent 60%),linear-gradient(160deg,var(--navy2),var(--navy) 60%,#071a2e)}
+.hero::after{content:"";position:absolute;left:-180px;bottom:-260px;width:760px;height:520px;border-radius:50%;border:1.5px solid #7cc4f230;box-shadow:0 0 0 60px #7cc4f20d,0 0 0 120px #7cc4f20a,0 0 0 180px #7cc4f207}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:128px;padding-bottom:88px}
+.app{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.app img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px #0006}
+.app b{font-size:22px}.app span{display:block;font-size:14px;color:#a9c7e2}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+.sub{font-size:18px;color:#c4dbef;margin:0 0 26px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{border:1px solid #7cc4f255;background:#7cc4f214;color:#d7ecfb;border-radius:999px;padding:5px 13px;font-size:13.5px}
+.soon{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;font-weight:600;font-size:15px}
+.soon i{width:8px;height:8px;border-radius:50%;background:#2fb67c;box-shadow:0 0 0 4px #2fb67c33}
+.phone{justify-self:center;width:min(300px,100%);border-radius:34px;padding:10px;background:#0a1a2c;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff1a inset}
+.phone img{display:block;width:100%;border-radius:26px}
+
+/* 본문 */
+section{padding:84px 0}
+.kicker{color:#2f7fc0;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+@media(prefers-color-scheme:dark){.kicker{color:var(--sky)}}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1d5f92,#3a8fd0);color:#fff;font-size:19px;margin-bottom:14px}
+.card h3{font-size:17px;margin:0 0 6px}.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.shots figure{margin:0;text-align:center}
+.shots img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px #0b254022}
+.shots figcaption{margin-top:12px;color:var(--muted);font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.about .card p{font-size:15.5px}
+.contact a{color:#2f7fc0;font-weight:600;text-decoration:none}
+@media(prefers-color-scheme:dark){.contact a{color:var(--sky)}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted)}
+
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:112px}.phone{width:240px}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}}
+@media(max-width:560px){.nav a.hide-sm{display:none}.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots figure:last-child{display:none}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../">KyuzeroDev</a>
+    <nav class="nav">
+      <a class="hide-sm" href="#purefi"><span class="ko">기능</span><span class="en">Features</span></a>
+      <a class="hide-sm" href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
+      <a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="app">
+        <img src="icon.png" alt="PureFi">
+        <div><b>PureFi</b><span class="ko">by KyuzeroDev</span><span class="en">by KyuzeroDev</span></div>
+      </div>
+      <h1><span class="ko">원음 그대로 듣는<br>고음질 로컬 음악 플레이어</span><span class="en">Hear your music<br>exactly as it was recorded</span></h1>
+      <p class="sub"><span class="ko">기기에 저장한 음악을 리샘플링이나 음향 효과 없이 원래 그대로 재생합니다. 모든 음향 처리는 직접 켤 때만 적용됩니다.</span><span class="en">PureFi plays the music on your device without resampling or sound effects. Any sound processing is applied only when you turn it on.</span></p>
+      <div class="chips">
+        <span class="chip"><span class="ko">USB DAC 비트퍼펙트</span><span class="en">Bit-perfect USB DAC</span></span>
+        <span class="chip">FLAC · ALAC · WAV · AIFF</span>
+        <span class="chip"><span class="ko">고해상도 24bit · 192kHz</span><span class="en">Hi-res 24-bit · 192 kHz</span></span>
+      </div>
+      <span class="soon"><i></i><span class="ko">Google Play 출시 예정</span><span class="en">Coming soon to Google Play</span></span>
+    </div>
+    <div class="phone">
+      <img class="ko" src="ko-1.jpg" alt="PureFi 재생 화면">
+      <img class="en" src="en-1.jpg" alt="PureFi player screen">
+    </div>
+  </div>
+</div>
+
+<section id="purefi">
+  <div class="wrap">
+    <p class="kicker">PureFi</p>
+    <h2><span class="ko">오디오파일을 위해 꼭 필요한 것만</span><span class="en">Only what an audiophile needs</span></h2>
+    <p class="lead"><span class="ko">지금 원음 그대로 재생되고 있는지, 아니라면 이유가 무엇인지 재생 화면에서 바로 확인할 수 있습니다.</span><span class="en">See right on the player screen whether your music is bit-perfect, and if not, why.</span></p>
+    <div class="grid">
+      <div class="card"><div class="ic">◎</div>
+        <h3><span class="ko">비트퍼펙트 출력</span><span class="en">Bit-perfect output</span></h3>
+        <p><span class="ko">USB Direct는 Android 오디오 시스템을 거치지 않고 USB DAC로 바로 보냅니다.</span><span class="en">USB Direct bypasses the Android audio system and sends audio straight to your USB DAC.</span></p></div>
+      <div class="card"><div class="ic">♪</div>
+        <h3><span class="ko">고해상도 음원</span><span class="en">Hi-res formats</span></h3>
+        <p><span class="ko">FLAC, ALAC, WAV, AIFF, MP3, AAC, Ogg Vorbis, Opus와 끊김 없는 재생.</span><span class="en">FLAC, ALAC, WAV, AIFF, MP3, AAC, Ogg Vorbis, and Opus, with gapless playback.</span></p></div>
+      <div class="card"><div class="ic">≋</div>
+        <h3><span class="ko">켤 때만 쓰는 음향 처리</span><span class="en">Processing only on demand</span></h3>
+        <p><span class="ko">10밴드 이퀄라이저, ReplayGain, 가사 표시는 모두 직접 켤 때만.</span><span class="en">10-band EQ, ReplayGain, and lyrics stay off until you turn them on.</span></p></div>
+      <div class="card"><div class="ic">✓</div>
+        <h3><span class="ko">광고·수집 없음</span><span class="en">No ads, no tracking</span></h3>
+        <p><span class="ko">인터넷 권한이 없어 어떤 정보도 밖으로 보내지 않습니다. 회원가입도 없습니다.</span><span class="en">No internet permission, so nothing leaves your device. No sign-up either.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shots">
+      <figure><img class="ko" src="ko-1.jpg" alt="" loading="lazy"><img class="en" src="en-1.jpg" alt="" loading="lazy">
+        <figcaption><span class="ko">음원·출력·비트퍼펙트 상태 표시</span><span class="en">Source, output, and bit-perfect status</span></figcaption></figure>
+      <figure><img class="ko" src="ko-2.jpg" alt="" loading="lazy"><img class="en" src="en-2.jpg" alt="" loading="lazy">
+        <figcaption><span class="ko">앨범·아티스트·폴더 라이브러리</span><span class="en">Albums, artists, and folders</span></figcaption></figure>
+      <figure><img class="ko" src="ko-3.jpg" alt="" loading="lazy"><img class="en" src="en-3.jpg" alt="" loading="lazy">
+        <figcaption><span class="ko">USB Direct·AAudio·Media3 재생 방식</span><span class="en">USB Direct, AAudio, and Media3 playback</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">KyuzeroDev</p>
+      <h2><span class="ko">1인 개발사입니다</span><span class="en">An independent developer</span></h2>
+      <p class="lead" style="margin:0"><span class="ko">KyuzeroDev는 음악을 원래 소리 그대로 듣고 싶은 사람들을 위한 Android 앱을 만듭니다.</span><span class="en">KyuzeroDev makes Android apps for people who want to hear music as it was meant to sound.</span></p>
+    </div>
+    <div class="card contact">
+      <h3 style="margin:0 0 6px"><span class="ko">문의</span><span class="en">Contact</span></h3>
+      <p><span class="ko">앱 사용, 오류 신고, 개인정보 관련 문의는 이메일로 보내 주세요.</span><span class="en">For questions, bug reports, or privacy inquiries, please email us.</span><br>
+      <a href="mailto:kyuzerodev@gmail.com">kyuzerodev@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="../">KyuzeroDev</a></span>
+    <a href="privacy.html"><span class="ko">PureFi 개인정보처리방침</span><span class="en">PureFi Privacy Policy</span></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('lang');
+  function set(l){root.lang=l;btn.textContent=l==='ko'?'EN':'한국어';try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'));
+  btn.addEventListener('click',function(){set(root.lang==='ko'?'en':'ko')});
+})();
+</script>
+</body>
+</html>
